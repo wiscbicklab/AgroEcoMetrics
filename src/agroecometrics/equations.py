@@ -479,7 +479,8 @@ def hargreaves(
     # Model Calulations
     Ra = __compute_solar_radiation(doys, lat)
     T_avg = (temp_min + temp_max)/2
-    PET = 0.0023 * Ra * (T_avg + 17.8) * (temp_max - temp_min)**0.5
+    # Eq. 52, FAO-56. Ra is needed in mm/day there: 1 MJ/(m² * day) = 0.408 mm/day (Eq. 20)
+    PET = 0.0023 * (0.408 * Ra) * (T_avg + 17.8) * (temp_max - temp_min)**0.5
 
     # Ensures non-negative evapotranspiration
     PET = np.clip(PET, 0.0, None)
